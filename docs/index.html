@@ -61,6 +61,11 @@
               font-size: 13px; font-weight: bold; line-height: 1.4;
               text-decoration: none; }
     a.cl-dl:hover { background: #2ea043; border-color: #3fb950; }
+
+    .cl-dl-row { display: flex; align-items: center; gap: 10px;
+                 flex-wrap: wrap; }
+    .cl-dl-count { font-size: 12px; color: #9aa0a6; line-height: 1.4;
+                   white-space: nowrap; }
     .changelog .bbWrapper { font-size: 14px; line-height: 1.6;
 
                             max-height: 260px; overflow-y: auto; padding-right: 4px; }
@@ -75,14 +80,15 @@
 <header>
 <h1>Fbx2Mdx</h1>
 </header>
-<div class="cl-top"><a class="cl-dl" href="https://github.com/GoldenEggCN/Fbx2Mdx-release/releases/latest" rel="noopener">Download latest release</a><select class="cl-lang" aria-label="Language" onchange="if(this.value)location.href=this.value;"><option value="index.html" selected>English</option><option value="index.zh.html">简体中文</option><option value="index.ru.html">Русский</option></select></div>
+<div class="cl-top"><div class="cl-dl-row"><a class="cl-dl" href="https://github.com/GoldenEggCN/Fbx2Mdx-release/releases/latest" rel="noopener">Download latest release</a><span class="cl-dl-count" data-tmpl="Downloads: {n}" hidden></span></div><select class="cl-lang" aria-label="Language" onchange="if(this.value)location.href=this.value;"><option value="index.html" selected>English</option><option value="index.zh.html">简体中文</option><option value="index.ru.html">Русский</option></select></div>
 <script>
 (function(){
   var a=document.querySelector("a.cl-dl");
   if(!a)return;
+  var c=document.querySelector("span.cl-dl-count");
   var m=(a.getAttribute("href")||"").match(/github\.com\/([^\/#?]+\/[^\/#?]+)\/releases/);
   if(!m)return;
-  var j=null,mirror=null;                  // mirror: null=探针未落定 true=走镜像 false=镜像挂了退直连
+  var j=null,rels=null,mirror=null;        // mirror: null=探针未落定 true=走镜像 false=镜像挂了退直连
   function maybe(){
     if(j===null||mirror===null)return;
     var ass=j.assets||[],pick=null;
@@ -97,6 +103,25 @@
     if(j.tag_name)a.title=j.tag_name;
     a.href=u;
   }
+  function count(list){                  // 主程序合计：只数 .exe/.zip，.sha256 校验文件不算
+    var t=0;
+    for(var i=0;i<list.length;i++){
+      var as=list[i].assets||[];
+      for(var k=0;k<as.length;k++){
+        var n=(as[k].name||"").toLowerCase();
+        if(n.slice(-4)===".exe"||n.slice(-4)===".zip")t+=(as[k].download_count||0);
+      }
+    }
+    return t;
+  }
+  function show(){                       // 拿到数据立刻显示，不等镜像探针
+    if(!c||!rels||c.textContent!=="")return;
+    var t=count(rels);
+    if(!(t>0))return;
+    var tpl=c.getAttribute("data-tmpl")||"{n}";
+    c.textContent=tpl.replace("{n}",String(t));
+    c.hidden=false;
+  }
   var img=new Image(),settled=false;
   img.onload=function(){if(!settled){settled=true;mirror=true;maybe();}};
   img.onerror=function(){if(!settled){settled=true;mirror=false;maybe();}};
@@ -110,17 +135,20 @@
     x.onreadystatechange=function(){
       if(x.readyState!==4)return;
       if(x.status===200){
-        try{j=JSON.parse(x.responseText);}catch(e){}
-        if(j)maybe();else miss();
+        var raw=null;
+        try{raw=JSON.parse(x.responseText);}catch(e){}
+        if(raw&&raw.length)rels=raw;              // /releases -> 数组
+        else if(raw&&raw.assets)rels=[raw];       // 万一回了单个对象也认
+        if(rels){j=rels[0];show();maybe();}else miss();
       }else miss();
     };
     x.ontimeout=miss;
     x.onerror=miss;
     x.send();
   }
-  ask("https://api.github.com/repos/"+m[1]+"/releases/latest",
+  ask("https://api.github.com/repos/"+m[1]+"/releases?per_page=100",
       function(){ask("https://gh-proxy.com/https://api.github.com/repos/"
-                     +m[1]+"/releases/latest",null);});
+                     +m[1]+"/releases?per_page=100",null);});
 })();
 </script>
 <div class="changelog">
