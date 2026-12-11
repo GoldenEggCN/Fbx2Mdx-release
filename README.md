@@ -12,7 +12,7 @@ Author: GoldenEggCN <img src="docs/assets/401659-23acabcfa3435da90f880faf67e8e0e
 
 Forum: [Hive Workshop](https://www.hiveworkshop.com/threads/fbx2mdx-easily-convert-fbx-glb-to-wc3-model.373975/)
 
-QQ group:181519522
+QQ Group:181519522
 
 ### What is this?
 
@@ -20,25 +20,25 @@ A model format conversion tool.
 
 It can easily convert common model formats such as FBX/GLB into the model format used by Warcraft III.
 
-Easy to get started with one-click operation, no professional tools or plugins required. Excellent compatibility and stability save you from all kinds of headaches.
+Easy to get started with one-click operation, no professional tools or plugins required. Excellent compatibility and stability free you from all kinds of headaches.
 
-It can also stabilize model files, making them easier to transfer and use across various game engines and modeling software.
+It can also make model files more stable, making them easier to transfer and use across various game engines and modeling software.
 
 ### Features
 
 Supports FBX , GLB , OBJ and MDX ( Classic Edition, Reforged ) and other model formats.
 
-When exporting, bake animation frames, and retain the model's rest bind pose.
+When exporting, bake animation frames, andpreserve the model's rest bind pose.
 
-Exported MDX restores smooth skin weights as closely as possible, and includes attachment points and click spheres.
+Exported MDX strives to faithfully reproduce smooth skin weights, along with attachment points and click spheres.
 
 Visually edit offset, rotation, scale and other matrix parameters.
 
-Merge animation clips , loading animation files from the same source onto the model.
+Merge Animation Clips , loading animation files from the same source onto the model.
 
-Simplify or refine the mesh polygon count of the model, and recalculate normals.
+Simplify or refine the mesh face count of the model, and recalculate normals.
 
-Bake the normal map so that MDX also has the same lighting and shadow effects as the original model.
+Bake normal maps so that MDX also has the same lighting and shadow effects as the original model.
 
 Built-in MDX batch editing tool , supporting scaling , version conversion , texture path modification and more.
 
@@ -46,29 +46,29 @@ Built-in MDX batch editing tool , supporting scaling , version conversion , text
 
 Q: Is this software paid?
 
-A: Completely free. Perhaps in the future only some AI features may charge a fee.
+A: Completely free. Perhaps in the future only some AI features may be paid.
 
-Q: Do the converted MDX models come with animations? Can particle effects be converted?
+Q: Does the converted MDX model come with built-in animations? Can it convert particle effects?
 
 Answer: If the original model has animations, they will naturally be preserved in the converted MDX. As for particle effects, they are products of the game engine and are not stored in the model file, so they cannot be converted.
 
-Question: Someone has already used AI to create a DLL that can read and recognize various model assets in-game, so why is a converter still needed?
+Q: Someone has already used AI to create a DLL that can read and recognize various model resources in-game, so why is a converter still needed?
 
-Answer: Blizzard's native model format is very simple, stable, and high-performance. However, closed-source formats like FBX often lack a unified specification standard, so reading arbitrary format assets directly in-game is of little value; the only safe approach is conversion.
+Answer: Blizzard's native model format is very simple, stable, and high-performance. But closed-source formats like FBX often lack a unified specification standard, and there is little point in directly reading assets of arbitrary formats in-game; the only safe approach is conversion.
 
 Q: How is this converter different from other lightweight MDX converters or plugins?
 
-Answer: It's more like an FBX editor, or an "FBX purifier." It turns all kinds of FBX files into more stable versions, so they can flow smoothly between various modeling software and game engines. Therefore, it isn't limited to Blizzard's game assets; it has an industrial-grade pipeline and better extensibility.
+Answer: It's more like an FBX editor, or an "FBX purifier." It converts all kinds of FBX files into more stable versions, so they can flow smoothly between various modeling software and game engines. Therefore, it is not limited to Blizzard's game assets; it has an industrial-grade pipeline and better extensibility.
 
 ---
 
-## Demo
+## Effect Demo
 
 <p align="center">
 FBX: <img src="docs/assets/401734-84b4477bd63c57e42878104864c88ee7.webp" width="40%"> → MDX: <img src="docs/assets/401735-51ddeafc1cd2fac1bf8e8c15c3b17440.webp" width="40%">
 </p>
 
-As you can see, even when converted to the classic MDX format, it still maintains smooth dance movements and poses.
+As you can see, even when converted to classic MDX, it still maintains smooth dance movements and poses.
 
 <p align="center">
 <img src="docs/assets/401737-1d507546f8f4ab3542e12ee6002492fb.webp" width="48%"> <img src="docs/assets/401738-2bf53b517396f03cd1da481b0506e22a.webp" width="48%">
@@ -84,39 +84,33 @@ Quickly adjust the model through operations such as translation, rotation, and s
 <img src="docs/assets/404182-72067d5f379f6381aaf56cfba7df44db.webp" width="48%"> <img src="docs/assets/404183-6897748d28b8d658e3dceedecde6ef41.webp" width="48%">
 </p>
 
-The "**Simplify Mesh**" feature can drastically reduce the vertex count, thereby easing the game's rendering load.
+The “**Simplify Mesh**” feature greatly reduces the number of vertices, thereby lightening the game's rendering load.
 
 <p align="center">
 <img src="docs/assets/404162-b6fc649292e8be2f7f369620464c4b21.webp" width="48%"> <img src="docs/assets/404163-58fdf494df97de390fb9e55b87093e62.webp" width="48%">
 </p>
 
-You can also synthesize more animations for her... as long as you have a set of assets with the same skeleton.
+You can synthesize even more animations for her... as long as you have an asset with the same skeleton.
+
+The "attachment points" required by the game automatically recognize bones and are added to the model. Of course, there are also material textures.
 
 <p align="center">
-<img src="docs/assets/401739-5a301b6f2bead5420249f527cd4b8b7b.webp" width="32%"> <img src="docs/assets/401740-54161d4e7b92839124c95eb0898181d7.webp" width="32%"> <img src="docs/assets/401741-3a1197d343aa74fb2fc765a74b863e75.webp" width="32%">
+<img src="docs/assets/429121-542b3da1e117f23ecc544f320ed3d82d.gif" width="78%">
 </p>
 
-The "**attachment points**" required by the game will automatically recognize the skeleton and be added to the model.
-
-Of course, there are also material textures.
-
-<p align="center">
-<img src="docs/assets/401743-3a9d090dd524454281d9f3c1083af1df.gif" width="48%"> <img src="docs/assets/401746-cd3c75609a4f835f6c365cec359253bc.webp" width="48%">
-</p>
-
-To achieve a mirror effect... just set the scale value to a negative number.
+If you want to achieve a mirror effect... simply set the scale value to a negative number.
 
 <p align="center">
 <img src="docs/assets/404194-3b3d320edeb1ee8281b139e278b08db2.webp" width="78%">
 </p>
 
-Adjusting the **"Noise Reduction"** and **"Smoothing"** strength of the animation can make the character's movements smoother.
+Adjusting the **"Noise Reduction"** and **"Smoothing"** strength of the animation can make the character's movements smooth.
 
 <p align="center">
 <img src="docs/assets/404193-f8057a3f48a07a87acc7e25a68132afe.gif" width="78%">
 </p>
 
-Effect comparison: Original → Denoised → Denoised & Smoothed
+Effect comparison: Original → Noise Reduction → Noise Reduction & Smoothing
 
 <p align="center">
 <img src="docs/assets/401836-fd7726be27ebb84fea650352d1801323.webp" width="32%"> <img src="docs/assets/401837-dd9ab74a1b0e7049c59a5bb294547f0c.webp" width="32%"> <img src="docs/assets/401838-8d9b99c797a979f366cc6b311baf9feb.webp" width="32%">
@@ -124,7 +118,7 @@ Effect comparison: Original → Denoised → Denoised & Smoothed
 
 AI-generated models often have messy topology and high polygon counts, which is not conducive to the skinning workflow.
 
-But now you can rebuild this model using this "Retopology and Baking" tool.
+But now you can rebuild this model with this "Retopology and Bake" tool.
 
 <p align="center">
 <img src="docs/assets/404063-9782e3ad8710f2e6cf40929f0251c5a4.webp" width="78%">
@@ -136,7 +130,7 @@ After retopology, the model's vertex count dropped by a full 50%! And the mesh t
 <img src="docs/assets/404068-68021307fb79527592464592e2f1d13d.webp" width="40%"> → <img src="docs/assets/404069-4740172ef99bee29c087f10858f7ce66.webp" width="40%">
 </p>
 
-The color blocks on the texture are also neater now, and you'll find it much easier to paint patterns and color schemes upward.
+The color blocks on the texture are also neater now, and you'll find it much easier to paint patterns and color schemes on top.
 
 <p align="center">
 <img src="docs/assets/404070-98d81ccb71f25013316d1e671e30b991.webp" width="40%"> → <img src="docs/assets/404071-5d32b06b11e6effde2670784f118f356.webp" width="40%">
@@ -150,4 +144,4 @@ The color blocks on the texture are also neater now, and you'll find it much eas
 
 ---
 
-## Enjoy using it!
+## Enjoy!
